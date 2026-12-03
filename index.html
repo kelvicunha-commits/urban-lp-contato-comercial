@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urban · Fale com o time comercial | Lançamentos e prontos</title>
+<meta name="description" content="Converse com um consultor Urban: lançamentos no Altiplano, obras em andamento e imóveis prontos para morar. Tabelas e plantas com o corretor de plantão.">
+<!-- EM TESTE: remova o noindex quando publicar -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://DOMINIO/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Urban · Fale com o time comercial">
+<meta property="og:description" content="Lançamentos, obras em andamento e imóveis prontos para morar. Um consultor para te mostrar o que combina com você.">
+<meta property="og:image" content="https://DOMINIO/img/hits-aerea-1920.webp">
+<meta name="theme-color" content="#121010">
+<link rel="icon" href="assets/logo-urban.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="video/corte-1-investir.jpg">
+<link rel="stylesheet" href="lp.css?v=20261203e">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Urban, início"><img src="assets/logo-urban.png" alt="Urban" width="70" height="30"><i></i><span class="emp">Atendimento comercial</span></a>
+    <nav class="hdr-nav" aria-label="Seções"><a href="#imersao">Imersão</a><a href="#empreendimentos">Empreendimentos</a><a href="#atendimento">Atendimento</a></nav>
+    <a class="btn btn-dark" href="#contato" data-cta="header" data-jivo>Falar com o especialista <span class="arr">→</span></a>
+  </div>
+  <div class="hdr-progress" id="prog"></div>
+</header>
+
+<main>
+<!-- 1. HERO · o filme entra sozinho, em cortes de 10 a 15 s (stories) -->
+<section class="hero" id="inicio">
+  <svg class="hero-wave" viewBox="0 0 220 80" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1" d="M30 6C14 22 8 42 22 50c22 12 52-6 80-26 14-10 24-6 32 4 12 16 30 22 50 16"/></svg>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow live"><i class="dot pulse"></i><span id="heroStatus">Time comercial online</span></span>
+      <h1 class="display split"><span class="bold">Fale com</span><span class="thin">quem constrói</span><span class="thin">seu endereço</span></h1>
+      <p class="hero-sub">Lançamentos, obras em andamento e prontos para morar. <b>Um especialista mostra o que combina com você.</b></p>
+      <div class="ctas">
+        <a class="btn btn-dark" href="#contato" data-cta="hero" data-jivo>Conversar agora <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="#contato" data-cta="hero-form">Receber tabelas</a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas class="ambient" id="ambient" width="18" height="32" aria-hidden="true"></canvas>
+      <div class="story" id="story" aria-label="Filme HITS Urban Design em três cortes">
+        <video id="sv" muted playsinline webkit-playsinline preload="auto" poster="video/corte-1-investir.jpg" disablepictureinpicture></video>
+        <div class="bars" id="bars" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        <div class="story-top">
+          <span class="eyebrow" id="storyLabel">HITS Urban Design</span>
+          <button class="icon-btn" type="button" id="muteBtn" aria-label="Ativar som" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteX" d="M17 9l4 6M21 9l-4 6"/></svg>
+          </button>
+        </div>
+        <button class="tap prev" type="button" aria-label="Corte anterior"></button>
+        <button class="tap next" type="button" aria-label="Próximo corte"></button>
+        <button class="sound" type="button" id="soundPill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>Ativar som</button>
+        <button class="story-play" type="button" id="storyPlay" aria-label="Assistir ao filme"><span>▶</span></button>
+      </div>
+      <div class="story-tabs" id="storyTabs" role="group" aria-label="Escolha o corte">
+        <button type="button" aria-pressed="true" data-i="0">Investir</button>
+        <button type="button" aria-pressed="false" data-i="1">Morar</button>
+        <button type="button" aria-pressed="false" data-i="2">Lançamento</button>
+      </div>
+      <div class="float f1" id="fl1" aria-hidden="true"><span class="eyebrow">Lançamento</span><b>HITS Urban Design</b></div>
+      <div class="float f2" id="fl2" aria-hidden="true"><span class="eyebrow">Bairro</span><b><i class="dot"></i>Altiplano</b></div>
+      <div class="float f3" id="fl3" aria-hidden="true"><span class="eyebrow">Entrega prevista</span><b>Fev/2030</b></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap sep" aria-hidden="true"><span class="eyebrow"><i class="dot"></i>Role para a imersão</span><span class="sep-arr">↓</span></div>
+
+<!-- 2. IMERSÃO · a rolagem conduz: chegar, anoitecer, a planta, viver -->
+<section class="imm" id="imersao" aria-label="Imersão">
+  <div class="wrap imm-head">
+    <div class="sec-head" style="margin-bottom:0">
+      <h2 class="h2 rv">Imagine-se<br><b>aqui dentro</b></h2>
+      <div class="rv">
+        <p class="p">Role devagar. A fachada anoitece, a planta se monta na sua frente e a porta se abre.</p>
+        <div class="imm-pick" id="immPick" role="group" aria-label="Escolha o empreendimento">
+          <button type="button" aria-pressed="true" data-set="arte">Arte<small>Lançamento</small></button>
+          <button type="button" aria-pressed="false" data-set="caribe">Caribe<small>Em construção</small></button>
+          <button type="button" aria-pressed="false" data-set="ares">Ares<small>Em construção</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="imm-track" id="immTrack">
+    <div class="imm-stage" id="immStage">
+      <div class="imm-layer l-dia"><img id="imDia" src="img/arte-dia-1920.webp" srcset="img/arte-dia-960.webp 960w, img/arte-dia-1920.webp 1920w" sizes="100vw" width="1920" height="2124" alt="Perspectiva da fachada do Arte Urban Design durante o dia" loading="lazy"></div>
+      <div class="imm-layer l-noite"><img id="imNoite" src="img/arte-noite-1920.webp" srcset="img/arte-noite-960.webp 960w, img/arte-noite-1920.webp 1920w" sizes="100vw" width="1920" height="2124" alt="Perspectiva da mesma fachada à noite, com as luzes acesas" loading="lazy"></div>
+      <div class="imm-veil"></div>
+      <div class="imm-plan"><div class="plan-card"><i class="grid"></i><img id="imPlanta" src="img/planta-arte.webp" width="1400" height="933" alt="Planta humanizada de um apartamento do Arte Urban Design" loading="lazy"><i class="scan"></i></div></div>
+      <div class="imm-layer l-in"><img id="imIn" src="img/arte-sala-1920.webp" srcset="img/arte-sala-960.webp 960w, img/arte-sala-1920.webp 1920w" sizes="100vw" width="1920" height="1072" alt="Perspectiva do living decorado com vista para o mar" loading="lazy"></div>
+      <div class="imm-tag"><span class="glass-pill"><i class="dot pulse"></i><span id="immNome">Arte Urban Design</span></span></div>
+      <ol class="imm-rail" id="immRail" aria-hidden="true"><li class="on">Chegar</li><li>Anoitecer</li><li>A planta</li><li>Viver</li></ol>
+      <div class="imm-copy">
+        <div class="wrap">
+          <div class="imm-cap on" data-s="0"><span class="eyebrow">01 · Chegar</span><h3>Chegue<br><b>em casa</b></h3><p id="immLoc">Altiplano, João Pessoa. Continue rolando.</p></div>
+          <div class="imm-cap" data-s="1"><span class="eyebrow">02 · <span id="immN2">Anoitecer</span></span><h3>Acenda<br><b>as luzes</b></h3><p>A mesma fachada, no fim do dia.</p></div>
+          <div class="imm-cap dark" data-s="2"><span class="eyebrow">03 · A planta</span><h3>Cada metro<br><b>no lugar</b></h3><p>Planta humanizada de uma das tipologias. Peça a que combina com você.</p></div>
+          <div class="imm-cap" data-s="3"><span class="eyebrow">04 · Viver</span><h3>E aqui,<br><b>você.</b></h3>
+            <div class="ctas"><a class="btn btn-light" href="#contato" data-cta="imersao" id="immCta" data-interesse="Arte Urban Design">Receber esta planta <span class="arr">→</span></a><a class="btn btn-ghost-light" href="#contato" data-cta="imersao-chat" data-jivo>Conversar</a></div></div>
+        </div>
+      </div>
+      <small class="imm-note">Perspectivas e planta ilustrativas</small>
+    </div>
+  </div>
+</section>
+
+<!-- 3. EMPREENDIMENTOS · acordeão de fachadas, filtro por fase -->
+<section class="block" id="empreendimentos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2 rv">13 endereços,<br><b>uma assinatura</b></h2>
+      <p class="p rv">Escolha pela fase. Passe o mouse sobre cada nome para ver a fachada ao lado.</p>
+    </div>
+    <div class="chips" id="fases" role="group" aria-label="Filtrar por fase">
+      <button class="chip on" type="button" data-f="todos">Todos<sup>13</sup></button>
+      <button class="chip" type="button" data-f="lancamento">Lançamento<sup>3</sup></button>
+      <button class="chip" type="button" data-f="obra">Em construção<sup>6</sup></button>
+      <button class="chip" type="button" data-f="pronto">Pronto para morar<sup>4</sup></button>
+    </div>
+    <div class="idx-grid">
+    <div class="idx" id="idx">
+      <article class="row-e open" data-f="lancamento" data-img="hits-aerea" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="HITS Urban Design">
+        <span class="r-num">01</span>
+        <h3 class="r-name">HITS <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Lançamento</span><span>Altiplano</span><span>Studios e compactos</span><span>Entrega prevista fev/2030</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="HITS Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/hits-aerea-960.webp" width="960" height="720" alt="Perspectiva aérea do HITS Urban Design com o mar ao fundo" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="lancamento" data-img="arte-aerea" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="Arte Urban Design">
+        <span class="r-num">02</span>
+        <h3 class="r-name">Arte <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Lançamento</span><span>Altiplano</span><span>Entrega prevista fev/2030</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Arte Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/arte-aerea-960.webp" width="960" height="720" alt="Perspectiva aérea do Arte Urban Design" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="lancamento" data-img="oasis-fachada" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="Oásis Urban Design">
+        <span class="r-num">03</span>
+        <h3 class="r-name">Oásis <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Lançamento</span><span>Natureza e privacidade</span><span>Entrega prevista mar/2030</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Oásis Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/oasis-fachada-960.webp" width="960" height="720" alt="Perspectiva da fachada do Oásis Urban Design" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="obra" data-img="akua-fachada" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="Akua Urban Design">
+        <span class="r-num">04</span>
+        <h3 class="r-name">Akua <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Em construção</span><span>Entrega prevista dez/2026</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Akua Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/akua-fachada-960.webp" width="960" height="720" alt="Perspectiva da fachada do Akua Urban Design" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="obra" data-img="ares-dia" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="Ares Urban Design">
+        <span class="r-num">05</span>
+        <h3 class="r-name">Ares <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Em construção</span><span>Entrega prevista mai/2027</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Ares Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/ares-dia-960.webp" width="960" height="720" alt="Perspectiva da fachada do Ares Urban Design" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="obra" data-img="caribe-sunset" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="Caribe Urban Design">
+        <span class="r-num">06</span>
+        <h3 class="r-name">Caribe <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Em construção</span><span>Entrega prevista jan/2028</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Caribe Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/caribe-sunset-960.webp" width="960" height="720" alt="Perspectiva da fachada do Caribe Urban Design ao pôr do sol" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="obra" data-img="marine-fachada" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="Marine Urban Design">
+        <span class="r-num">07</span>
+        <h3 class="r-name">Marine <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Em construção</span><span>Entrega prevista ago/2029</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Marine Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/marine-fachada-960.webp" width="960" height="720" alt="Perspectiva da fachada do Marine Urban Design" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="obra" data-img="saline-fachada" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="Saline Urban Design">
+        <span class="r-num">08</span>
+        <h3 class="r-name">Saline <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Em construção</span><span>Entrega prevista jul/2028</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Saline Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/saline-fachada-960.webp" width="960" height="720" alt="Perspectiva da fachada do Saline Urban Design" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="obra" data-img="veleiro-fachada" data-tag="Perspectiva ilustrada" tabindex="0" aria-label="Veleiro Urban Design">
+        <span class="r-num">09</span>
+        <h3 class="r-name">Veleiro <b>Urban Design</b></h3>
+        <p class="r-meta"><span>Em construção</span><span>Entrega prevista dez/2028</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Veleiro Urban Design">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/veleiro-fachada-960.webp" width="960" height="720" alt="Perspectiva da fachada do Veleiro Urban Design" loading="lazy"><small>Perspectiva ilustrada</small></div>
+      </article>
+      <article class="row-e" data-f="pronto" data-img="gameleira-noite" data-tag="Foto real" tabindex="0" aria-label="Gameleira Jardins">
+        <span class="r-num">10</span>
+        <h3 class="r-name">Gameleira <b>Jardins</b></h3>
+        <p class="r-meta"><span>Pronto para morar</span><span>Chaves na mão</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Gameleira Jardins">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/gameleira-noite-960.webp" width="960" height="720" alt="Foto real da fachada do Gameleira Jardins ao anoitecer" loading="lazy"><small>Foto real</small></div>
+      </article>
+      <article class="row-e" data-f="pronto" data-img="u750-fachada" data-tag="Foto real" tabindex="0" aria-label="Urban 750">
+        <span class="r-num">11</span>
+        <h3 class="r-name">Urban <b>750</b></h3>
+        <p class="r-meta"><span>Pronto para morar</span><span>Chaves na mão</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Urban 750">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/u750-fachada-960.webp" width="960" height="720" alt="Foto real da fachada do Urban 750" loading="lazy"><small>Foto real</small></div>
+      </article>
+      <article class="row-e" data-f="pronto" data-img="blue-fachada" data-tag="Foto real" tabindex="0" aria-label="Urban Blue View">
+        <span class="r-num">12</span>
+        <h3 class="r-name">Urban <b>Blue View</b></h3>
+        <p class="r-meta"><span>Pronto para morar</span><span>Chaves na mão</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Urban Blue View">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/blue-fachada-960.webp" width="960" height="720" alt="Foto real da fachada do Urban Blue View" loading="lazy"><small>Foto real</small></div>
+      </article>
+      <article class="row-e" data-f="pronto" data-img="mares-fachada" data-tag="Foto real" tabindex="0" aria-label="Urban Mares">
+        <span class="r-num">13</span>
+        <h3 class="r-name">Urban <b>Mares</b></h3>
+        <p class="r-meta"><span>Pronto para morar</span><span>Chaves na mão</span></p>
+        <a class="r-go btn btn-dark" href="#contato" data-cta="empreendimento" data-jivo data-interesse="Urban Mares">Quero conhecer <span class="arr">→</span></a>
+        <div class="r-media"><img src="img/mares-fachada-960.webp" width="960" height="720" alt="Foto real da fachada do Urban Mares" loading="lazy"><small>Foto real</small></div>
+      </article>
+    </div>
+    <aside class="cprev" id="cprev" aria-live="polite">
+      <div class="cp-in"><img class="on" src="img/hits-aerea-960.webp" alt="Perspectiva ilustrada do HITS Urban Design"><img alt=""><span class="glass-pill cp-tag">Perspectiva ilustrada</span></div>
+      <div class="cp-info">
+        <span class="eyebrow cp-fase">Lançamento</span>
+        <h3 class="cp-name">HITS <b>Urban Design</b></h3>
+        <p class="p cp-meta">Altiplano · Studios e compactos · Entrega prevista fev/2030</p>
+        <a class="btn btn-dark cp-go" href="#contato" data-cta="empreendimento" data-jivo data-interesse="HITS Urban Design">Quero conhecer <span class="arr">→</span></a>
+      </div>
+    </aside>
+    </div>
+    <div class="acc-foot"><span class="note">Lançamentos e obras: perspectivas ilustradas. Prontos: fotos reais.</span><span class="note" id="accCount">13 empreendimentos</span></div>
+  </div>
+</section>
+
+<!-- 4. COMO FUNCIONA · três passos curtos até a visita -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="steps rv">
+      <div><span class="eyebrow gold">01 · Agora</span><h4>Conte o que procura</h4><p class="p">Morar ou investir, fase e tamanho. Leva menos de um minuto.</p></div>
+      <div><span class="eyebrow gold">02 · Em seguida</span><h4>Receba tabela e plantas</h4><p class="p">Aqui no chat, com o corretor de plantão, que conhece cada projeto.</p></div>
+      <div><span class="eyebrow gold">03 · Depois</span><h4>Visite com calma</h4><p class="p">Decorado, obra ou unidade pronta, no horário que for melhor para você.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ATENDIMENTO · formulário. O chat é o JivoChat (widget no fim da página). -->
+<section class="att" id="atendimento">
+  <div class="wrap form-zone" id="contato">
+    <div class="form-grid">
+      <div>
+        <span class="eyebrow">Prefere formulário?</span>
+        <h2 class="h2 rv" style="margin-top:12px">A gente<br><b>te chama</b></h2>
+        <p class="p rv" style="margin-top:16px">Deixe nome e celular. O corretor de plantão entra em contato com tabela e plantas do empreendimento que você escolher.</p>
+      </div>
+      <div>
+        <form class="form rv" id="leadForm" novalidate>
+          <div class="tabs" id="perfil" role="radiogroup" aria-label="Seu objetivo"><span class="ind"></span><button type="button" role="radio" aria-checked="true" data-v="Morar">Quero morar</button><button type="button" role="radio" aria-checked="false" data-v="Investir">Quero investir</button></div>
+          <h3>Receber tabela e plantas</h3>
+          <p class="note">Só o essencial. Leva 20 segundos.</p>
+          <div class="field"><input name="nome" placeholder="Nome" autocomplete="name" aria-label="Nome" required></div>
+          <div class="field"><input name="whatsapp" type="tel" inputmode="tel" placeholder="Celular com DDD" autocomplete="tel-national" aria-label="Celular com DDD" maxlength="15" required></div>
+          <div class="field"><input name="email" type="email" placeholder="E-mail (opcional)" autocomplete="email" aria-label="E-mail (opcional)"></div>
+          <div class="field"><select name="interesse" aria-label="Empreendimento de interesse (opcional)">
+            <option value="">Empreendimento (opcional)</option>
+            <optgroup label="Lançamento"><option>HITS Urban Design</option><option>Arte Urban Design</option><option>Oásis Urban Design</option></optgroup>
+            <optgroup label="Em construção"><option>Akua Urban Design</option><option>Ares Urban Design</option><option>Caribe Urban Design</option><option>Marine Urban Design</option><option>Saline Urban Design</option><option>Veleiro Urban Design</option></optgroup>
+            <optgroup label="Pronto para morar"><option>Gameleira Jardins</option><option>Urban 750</option><option>Urban Blue View</option><option>Urban Mares</option></optgroup>
+            <option>Ainda não sei, quero ajuda</option>
+          </select></div>
+          <label class="lgpd"><input type="checkbox" name="lgpd" required><span>Aceito receber contato da Urban sobre empreendimentos e concordo com a <a class="pol" href="https://vivaurban.com.br/lgpd" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+          <p class="err" id="leadErr" role="alert"></p>
+          <button class="btn btn-dark" type="submit">Quero ser atendido <span class="arr">→</span></button>
+          <p class="note">Seus dados ficam com a Urban e são usados só para este atendimento.</p>
+        </form>
+        <div class="form ok" id="leadOk" hidden tabindex="-1">
+          <span class="eyebrow gold">Recebido</span>
+          <h3>Obrigado, <span id="okNome"></span>.</h3>
+          <p class="p">O corretor de plantão vai entrar em contato no horário de atendimento. Se preferir, comece a conversa agora no chat.</p>
+          <button class="btn btn-dark" id="okChat" type="button" data-jivo data-cta="obrigado">Falar agora no chat <span class="arr">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row1">
+      <img class="logo" src="assets/logo-urban-branco.png" alt="Urban" width="70" height="30">
+      <p class="tag">A vida acontece onde <b>você escolhe viver.</b></p>
+      <nav aria-label="Links"><a href="#empreendimentos">Empreendimentos</a><a href="#atendimento">Atendimento</a><a class="pol" href="https://vivaurban.com.br/lgpd" target="_blank" rel="noopener">Política de Privacidade</a></nav>
+    </div>
+    <small>Imagens e perspectivas meramente ilustrativas, exceto quando indicado "foto real". Mobiliário, decoração e paisagismo sugeridos não fazem parte do contrato. Áreas e metragens aproximadas, conforme memorial descritivo. Previsões de entrega conforme tabelas vigentes. Valores e condições sujeitos a alteração e à disponibilidade de unidades.</small>
+  </div>
+</footer>
+
+
+<script src="lp.js?v=20261203e" defer></script>
+<!-- JivoChat: formulário pré-chat, LGPD, convite e horário são configurados no painel do Jivo -->
+<script src="//code.jivosite.com/widget/NphtOIXYQb" async></script>
+<script>
+function jivo_onLoadCallback(){
+  var p = new URLSearchParams(location.search), d = [];
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid']
+    .forEach(function(k){ if(p.get(k)) d.push({title:k, content:p.get(k)}); });
+  d.push({title:'LP', content: location.href.split('?')[0]});
+  jivo_api.setCustomData(d);
+}
+function jivo_onOpen(){ (window.dataLayer=window.dataLayer||[]).push({event:'jivo_open'}); }
+function jivo_onIntroduction(){ (window.dataLayer=window.dataLayer||[]).push({event:'jivo_lead'}); }
+function jivo_onMessageSent(){ (window.dataLayer=window.dataLayer||[]).push({event:'jivo_message'}); }
+</script>
+</body>
+</html>
