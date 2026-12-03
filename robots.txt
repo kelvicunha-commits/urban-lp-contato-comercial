@@ -1,3 +1,0 @@
-# EM TESTE: troque por "Allow: /" quando a página for publicada
-User-agent: *
-Disallow: /

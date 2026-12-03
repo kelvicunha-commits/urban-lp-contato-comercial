@@ -1,4 +1,4 @@
-# Histórico de versões
+﻿# Histórico de versões
 
 Versionamento semântico: MAIOR.MENOR.CORREÇÃO.
 - **MAIOR**: mudança de estrutura da página.
@@ -8,7 +8,7 @@ Versionamento semântico: MAIOR.MENOR.CORREÇÃO.
 Cada versão tem uma tag no git (`v1.0.0`). Ao publicar uma versão, atualize também o `?v=` do CSS e do JS no `index.html` para limpar o cache dos navegadores.
 
 ## [1.0.0] · 03/12/2026 · em teste (noindex)
-Primeira versão completa, ainda fora dos buscadores (`noindex` e `robots.txt` bloqueando).
+Primeira versão completa, ainda fora dos buscadores (`noindex`).
 - Hero com três cortes do filme HITS em formato stories (Investir, Morar, Lançamento) e teste A/B por `?corte=`.
 - Imersão por rolagem: fachada de dia e de noite, planta em 3D e decorado (Arte, Caribe, Ares).
 - Índice dos 13 empreendimentos com filtro por fase e fachada fixa ao lado no desktop.
@@ -18,6 +18,6 @@ Primeira versão completa, ainda fora dos buscadores (`noindex` e `robots.txt` b
 
 ### Pendências antes de liberar
 - Configurar `leadEndpoint` no `lp.js`.
-- Trocar `DOMINIO` no `index.html`, remover o `noindex` e liberar o `robots.txt`.
+- Trocar `DOMINIO` no `index.html`, remover o `noindex`.
 - Instalar GTM ou pixel.
 - Incluir CRECI, razão social e CNPJ no rodapé e validar com o jurídico a ausência dos registros de incorporação.
