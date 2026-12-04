@@ -77,6 +77,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hero-sub{font-size:20px;line-height:1.35;max-width:470px;margin-bottom:28px}
 .hero-sub b{font-weight:600}
 .live{display:inline-flex;align-items:center;gap:8px}
+/* chat online x offline: o lp.js põe .chat-off no <html> quando o Jivo está offline ou não carregou */
+.t-off{display:none}
+.chat-off .t-on{display:none}
+.chat-off .t-off{display:inline}
+.chat-off .live .dot{animation:none;background:var(--stone)}
 
 /* onda da marca desenhada atrás do hero */
 .hero-wave{position:absolute;left:34%;top:4%;width:74%;height:auto;z-index:0;pointer-events:none;opacity:.7}

@@ -7,7 +7,7 @@ Página estática (index.html + lp.css + lp.js), no design system Collection Viv
 2. **Imersão**: rolagem conduzida por fachada de dia → noite (as luzes "acendem" do centro) → planta se montando em 3D → porta que se abre para o decorado. Tem três cenários: Arte, Caribe e Ares.
 3. **Empreendimentos**: índice editorial com os 13, filtro por fase e, no desktop, a fachada que segue o cursor.
 4. **Como funciona**: 3 passos.
-5. **Atendimento**: o chat é o **JivoChat** (widget `NphtOIXYQb`, antes do `</body>`). Todos os CTAs com `data-jivo` abrem o Jivo, onde o corretor de plantão da vez atende e cadastra o número. A página não direciona para o WhatsApp. Se o Jivo não carregar, o CTA leva ao formulário. Formulário pré-chat, LGPD, convite e horário ficam no painel do Jivo. O formulário da página continua logo abaixo.
+5. **Atendimento**: o chat é o **JivoChat** (widget `NphtOIXYQb`, antes do `</body>`). Todos os CTAs com `data-jivo` abrem o Jivo, onde o corretor de plantão da vez atende e cadastra o número. A página não direciona para o WhatsApp. Quando o chat está offline (o Jivo informa pelo `jivo_api.chatMode()`, conferido a cada 15 s) ou o Jivo não carrega, a página entra no modo "agendar": os CTAs principais viram "Agendar contato", o selo do hero muda e o formulário pede o melhor horário. O lead chega com `origem: agendamento` e o campo `periodo`. Formulário pré-chat, LGPD, convite e horário ficam no painel do Jivo. O formulário da página continua logo abaixo.
 6. **Rodapé**: avisos legais.
 
 ## Cortes do vídeo (pasta video/)
@@ -21,11 +21,11 @@ Teste A/B por campanha: `?corte=investir`, `?corte=morar` ou `?corte=lancamento`
 
 ## Antes de publicar (lp.js, objeto `LP`)
 - `leadEndpoint`: URL que recebe o lead (CRM, RD Station via webhook, Apps Script).
-- `horario`: confirmar dias e horas do atendimento online.
+- Horário do chat: é o do painel do Jivo. Fora dele, a página entra sozinha no modo "agendar".
 - No HTML: trocar `DOMINIO` (canonical e og:image), remover o `noindex` e instalar GTM ou pixel.
 - No rodapé: incluir CRECI, razão social e CNPJ.
 - Confirmar os bairros dos demais empreendimentos (hoje só Arte e HITS citam o Altiplano, conforme os argumentos comerciais).
 
 ## Eventos (dataLayer)
-`video_story`, `video_complete`, `video_unmute`, `imersao_cenario`, `imersao_completa`, `empreendimento_view`, `filtro_fase`, `jivo_open`, `jivo_lead` (gatilho do Lead no GTM), `jivo_message`, `form_start`, `generate_lead`, `cta_click`.
+`video_story`, `video_complete`, `video_unmute`, `imersao_cenario`, `imersao_completa`, `empreendimento_view`, `filtro_fase`, `jivo_open`, `jivo_lead` (gatilho do Lead no GTM), `jivo_message`, `chat_status` (online, offline ou nao_carregou), `agendar_click`, `form_start`, `generate_lead`, `cta_click`.
 O lead leva `corte_video` (cortes vistos) e as UTMs.

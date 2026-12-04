@@ -7,7 +7,6 @@ const LP = {
   empreendimento: 'Urban · Contato comercial',   // vai no lead e nos eventos
   leadEndpoint: '',      // PENDENTE: URL que recebe o lead em POST (CRM, webhook, Apps Script). Vazio = lead não chega ao CRM
   politica: 'https://vivaurban.com.br/lgpd',
-  horario: { fuso: 'America/Fortaleza', dias: [1, 2, 3, 4, 5, 6], inicio: 8, fim: 20 }, // atendimento online (0 = domingo)
 };
 
 /* Cortes do filme HITS (stories do hero). ?corte=investir|morar|lancamento escolhe o primeiro (teste A/B por campanha). */
@@ -53,11 +52,6 @@ const fmtTel = v => {
   return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
 };
 const telOk = v => /^\d{10,11}$/.test(String(v).replace(/\D/g, ''));
-function online() {
-  const h = LP.horario, t = new Date(new Date().toLocaleString('en-US', { timeZone: h.fuso }));
-  const hora = t.getHours() + t.getMinutes() / 60;
-  return h.dias.includes(t.getDay()) && hora >= h.inicio && hora < h.fim;
-}
 
 /* ---------- origem do visitante (UTM e cliques de anúncio) ---------- */
 const ORIGEM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
@@ -85,8 +79,6 @@ function enviarLead(dados) {
 
 /* ---------- status de atendimento ---------- */
 (function status() {
-  const on = online();
-  $('#heroStatus').textContent = on ? 'Time comercial online' : 'Deixe seu contato · retornamos às ' + LP.horario.inicio + 'h';
   $$('a.pol').forEach(a => a.href = LP.politica);
 })();
 
@@ -107,7 +99,7 @@ addEventListener('scroll', () => { const h = document.documentElement; $('#prog'
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-cta]');
   if (!c) return;
-  track('cta_click', { local: c.dataset.cta, texto: c.textContent.trim() });
+  track('cta_click', { local: c.dataset.cta, texto: c.innerText.trim() });
   if (c.dataset.interesse) { const s = $('#leadForm [name=interesse]'); if (s) s.value = c.dataset.interesse }
 });
 
@@ -296,13 +288,36 @@ const Story = (() => {
 
 /* =========================================================
    CHAT · JivoChat (widget instalado no index.html)
-   CTAs com data-jivo abrem o Jivo, onde o corretor de plantão atende.
-   Se ele não carregar (adblock, rede), o CTA leva ao formulário da página.
+   Chat online: CTAs com data-jivo abrem o Jivo, onde o corretor de plantão atende.
+   Chat offline (Jivo fora do horário, ou não carregou por adblock ou rede):
+   o <html> ganha .chat-off, os CTAs viram "Agendar contato" e levam ao formulário.
+   O status vem do próprio Jivo (jivo_api.chatMode), conferido a cada 15 s.
    ========================================================= */
+const chatOn = () => !!window.jivo_api && (typeof window.jivo_api.chatMode !== 'function' || window.jivo_api.chatMode() === 'online');
+(() => {
+  const t0 = Date.now(); let viu = 0;
+  function conferir() {
+    const carregou = !!window.jivo_api;
+    if (carregou && !viu) viu = Date.now();
+    // o Jivo responde "offline" nos primeiros segundos, até conectar: só decide 4 s depois de carregar (ou 10 s sem carregar)
+    if (carregou ? Date.now() - viu < 4000 : Date.now() - t0 < 10000) return setTimeout(conferir, 1000);
+    const off = !chatOn();
+    if (off !== document.documentElement.classList.contains('chat-off')) {
+      document.documentElement.classList.toggle('chat-off', off);
+      track('chat_status', { status: off ? (carregou ? 'offline' : 'nao_carregou') : 'online' });
+    }
+    setTimeout(conferir, 15000);
+  }
+  setTimeout(conferir, 1000);
+})();
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-jivo]'); if (!g) return;
-  if (window.jivo_api) { e.preventDefault(); window.jivo_api.open({ start: 'chat' }); return }
-  if (g.tagName !== 'A') { e.preventDefault(); $('#contato').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }) }
+  e.preventDefault();
+  // segue o que o botão mostra: sem .chat-off e com o Jivo carregado, abre o chat
+  if (!document.documentElement.classList.contains('chat-off') && window.jivo_api) { window.jivo_api.open({ start: 'chat' }); return }
+  track('agendar_click', { local: g.dataset.cta || '' });
+  $('#contato').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  setTimeout(() => { const n = $('#leadForm [name=nome]'); if (n && !$('#leadForm').hidden) n.focus({ preventScroll: true }) }, RM ? 0 : 700);
 });
 
 /* =========================================================
@@ -326,11 +341,12 @@ document.addEventListener('click', e => {
     if (!telOk(tel.value)) { tel.parentNode.classList.add('bad'); err.textContent = 'Digite o celular com DDD, ex.: (83) 99999-9999.'; tel.focus(); return }
     if (!form.lgpd.checked) { err.textContent = 'Para continuar, aceite o contato e a Política de Privacidade.'; form.lgpd.focus(); return }
     err.textContent = '';
-    const dados = { origem: 'formulario', nome, whatsapp: tel.value, email: form.email.value.trim(), interesse: form.interesse.value, objetivo };
+    const agendou = document.documentElement.classList.contains('chat-off');
+    const dados = { origem: agendou ? 'agendamento' : 'formulario', nome, whatsapp: tel.value, email: form.email.value.trim(), interesse: form.interesse.value, periodo: form.periodo.value, objetivo };
     const btn = $('button[type=submit]', form); btn.disabled = true; btn.firstChild.textContent = 'Enviando… ';
     enviarLead(dados).then(() => {
       $('#okNome').textContent = nome.split(' ')[0];
-      $('#okChat').hidden = !window.jivo_api;
+      $('#okChat').hidden = !window.jivo_api || document.documentElement.classList.contains('chat-off');
       form.hidden = true; const ok = $('#leadOk'); ok.hidden = false; ok.focus();
     });
   });

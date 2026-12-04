@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="video/corte-1-investir.jpg">
-<link rel="stylesheet" href="lp.css?v=20261203e">
+<link rel="stylesheet" href="lp.css?v=20261204a">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Urban, início"><img src="assets/logo-urban.png" alt="Urban" width="70" height="30"><i></i><span class="emp">Atendimento comercial</span></a>
     <nav class="hdr-nav" aria-label="Seções"><a href="#imersao">Imersão</a><a href="#empreendimentos">Empreendimentos</a><a href="#atendimento">Atendimento</a></nav>
-    <a class="btn btn-dark" href="#contato" data-cta="header" data-jivo>Falar com o especialista <span class="arr">→</span></a>
+    <a class="btn btn-dark" href="#contato" data-cta="header" data-jivo><span class="t-on">Falar com o especialista</span><span class="t-off">Agendar contato</span> <span class="arr">→</span></a>
   </div>
   <div class="hdr-progress" id="prog"></div>
 </header>
@@ -37,11 +37,11 @@
   <svg class="hero-wave" viewBox="0 0 220 80" aria-hidden="true" preserveAspectRatio="none"><path pathLength="1" d="M30 6C14 22 8 42 22 50c22 12 52-6 80-26 14-10 24-6 32 4 12 16 30 22 50 16"/></svg>
   <div class="wrap">
     <div class="hero-copy">
-      <span class="eyebrow live"><i class="dot pulse"></i><span id="heroStatus">Time comercial online</span></span>
+      <span class="eyebrow live"><i class="dot pulse"></i><span id="heroStatus"><span class="t-on">Time comercial online</span><span class="t-off">Chat offline agora</span></span></span>
       <h1 class="display split"><span class="bold">Fale com</span><span class="thin">quem constrói</span><span class="thin">seu endereço</span></h1>
       <p class="hero-sub">Lançamentos, obras em andamento e prontos para morar. <b>Um especialista mostra o que combina com você.</b></p>
       <div class="ctas">
-        <a class="btn btn-dark" href="#contato" data-cta="hero" data-jivo>Conversar agora <span class="arr">→</span></a>
+        <a class="btn btn-dark" href="#contato" data-cta="hero" data-jivo><span class="t-on">Conversar agora</span><span class="t-off">Agendar contato</span> <span class="arr">→</span></a>
         <a class="btn btn-ghost" href="#contato" data-cta="hero-form">Receber tabelas</a>
       </div>
     </div>
@@ -106,7 +106,7 @@
           <div class="imm-cap" data-s="1"><span class="eyebrow">02 · <span id="immN2">Anoitecer</span></span><h3>Acenda<br><b>as luzes</b></h3><p>A mesma fachada, no fim do dia.</p></div>
           <div class="imm-cap dark" data-s="2"><span class="eyebrow">03 · A planta</span><h3>Cada metro<br><b>no lugar</b></h3><p>Planta humanizada de uma das tipologias. Peça a que combina com você.</p></div>
           <div class="imm-cap" data-s="3"><span class="eyebrow">04 · Viver</span><h3>E aqui,<br><b>você.</b></h3>
-            <div class="ctas"><a class="btn btn-light" href="#contato" data-cta="imersao" id="immCta" data-interesse="Arte Urban Design">Receber esta planta <span class="arr">→</span></a><a class="btn btn-ghost-light" href="#contato" data-cta="imersao-chat" data-jivo>Conversar</a></div></div>
+            <div class="ctas"><a class="btn btn-light" href="#contato" data-cta="imersao" id="immCta" data-interesse="Arte Urban Design">Receber esta planta <span class="arr">→</span></a><a class="btn btn-ghost-light" href="#contato" data-cta="imersao-chat" data-jivo><span class="t-on">Conversar</span><span class="t-off">Agendar contato</span></a></div></div>
         </div>
       </div>
       <small class="imm-note">Perspectivas e planta ilustrativas</small>
@@ -251,14 +251,14 @@
   <div class="wrap form-zone" id="contato">
     <div class="form-grid">
       <div>
-        <span class="eyebrow">Prefere formulário?</span>
-        <h2 class="h2 rv" style="margin-top:12px">A gente<br><b>te chama</b></h2>
-        <p class="p rv" style="margin-top:16px">Deixe nome e celular. O corretor de plantão entra em contato com tabela e plantas do empreendimento que você escolher.</p>
+        <span class="eyebrow"><span class="t-on">Prefere formulário?</span><span class="t-off">Chat offline agora</span></span>
+        <h2 class="h2 rv" style="margin-top:12px"><span class="t-on">A gente<br><b>te chama</b></span><span class="t-off">Agende<br><b>um contato</b></span></h2>
+        <p class="p rv" style="margin-top:16px"><span class="t-on">Deixe nome e celular. O corretor de plantão entra em contato com tabela e plantas do empreendimento que você escolher.</span><span class="t-off">Escolha o melhor horário e o corretor de plantão te liga, com tabela e plantas do empreendimento que você escolher.</span></p>
       </div>
       <div>
         <form class="form rv" id="leadForm" novalidate>
           <div class="tabs" id="perfil" role="radiogroup" aria-label="Seu objetivo"><span class="ind"></span><button type="button" role="radio" aria-checked="true" data-v="Morar">Quero morar</button><button type="button" role="radio" aria-checked="false" data-v="Investir">Quero investir</button></div>
-          <h3>Receber tabela e plantas</h3>
+          <h3><span class="t-on">Receber tabela e plantas</span><span class="t-off">Agendar um contato</span></h3>
           <p class="note">Só o essencial. Leva 20 segundos.</p>
           <div class="field"><input name="nome" placeholder="Nome" autocomplete="name" aria-label="Nome" required></div>
           <div class="field"><input name="whatsapp" type="tel" inputmode="tel" placeholder="Celular com DDD" autocomplete="tel-national" aria-label="Celular com DDD" maxlength="15" required></div>
@@ -270,15 +270,19 @@
             <optgroup label="Pronto para morar"><option>Gameleira Jardins</option><option>Urban 750</option><option>Urban Blue View</option><option>Urban Mares</option></optgroup>
             <option>Ainda não sei, quero ajuda</option>
           </select></div>
+          <div class="field"><select name="periodo" aria-label="Melhor horário para contato (opcional)">
+            <option value="">Melhor horário para contato (opcional)</option>
+            <option>Manhã (8h às 12h)</option><option>Tarde (12h às 18h)</option><option>Noite (18h às 20h)</option>
+          </select></div>
           <label class="lgpd"><input type="checkbox" name="lgpd" required><span>Aceito receber contato da Urban sobre empreendimentos e concordo com a <a class="pol" href="https://vivaurban.com.br/lgpd" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
           <p class="err" id="leadErr" role="alert"></p>
-          <button class="btn btn-dark" type="submit">Quero ser atendido <span class="arr">→</span></button>
+          <button class="btn btn-dark" type="submit"><span class="t-on">Quero ser atendido</span><span class="t-off">Agendar contato</span> <span class="arr">→</span></button>
           <p class="note">Seus dados ficam com a Urban e são usados só para este atendimento.</p>
         </form>
         <div class="form ok" id="leadOk" hidden tabindex="-1">
           <span class="eyebrow gold">Recebido</span>
           <h3>Obrigado, <span id="okNome"></span>.</h3>
-          <p class="p">O corretor de plantão vai entrar em contato no horário de atendimento. Se preferir, comece a conversa agora no chat.</p>
+          <p class="p">O corretor de plantão vai entrar em contato no horário de atendimento<span class="t-off">, de preferência no período que você escolheu</span>.<span class="t-on"> Se preferir, comece a conversa agora no chat.</span></p>
           <button class="btn btn-dark" id="okChat" type="button" data-jivo data-cta="obrigado">Falar agora no chat <span class="arr">→</span></button>
         </div>
       </div>
@@ -299,7 +303,7 @@
 </footer>
 
 
-<script src="lp.js?v=20261203e" defer></script>
+<script src="lp.js?v=20261204a" defer></script>
 <!-- JivoChat: formulário pré-chat, LGPD, convite e horário são configurados no painel do Jivo -->
 <script src="//code.jivosite.com/widget/NphtOIXYQb" async></script>
 <script>

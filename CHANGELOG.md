@@ -7,6 +7,12 @@ Versionamento semântico: MAIOR.MENOR.CORREÇÃO.
 
 Cada versão tem uma tag no git (`v1.0.0`). Ao publicar uma versão, atualize também o `?v=` do CSS e do JS no `index.html` para limpar o cache dos navegadores.
 
+## [1.1.0] · 04/12/2026 · em teste (noindex)
+- Modo "agendar" quando o chat está offline: o status vem do Jivo (`jivo_api.chatMode()`) e é conferido a cada 15 s. Fora do horário, ou se o Jivo não carregar, os CTAs principais viram "Agendar contato" e levam ao formulário.
+- Campo opcional "Melhor horário para contato" no formulário. O lead leva `periodo` e `origem: agendamento`.
+- Novos eventos: `chat_status` e `agendar_click`.
+- Saiu o horário fixo do `lp.js`. Agora vale o horário do painel do Jivo.
+
 ## [1.0.0] · 03/12/2026 · em teste (noindex)
 Primeira versão completa, ainda fora dos buscadores (`noindex`).
 - Hero com três cortes do filme HITS em formato stories (Investir, Morar, Lançamento) e teste A/B por `?corte=`.
@@ -18,6 +24,6 @@ Primeira versão completa, ainda fora dos buscadores (`noindex`).
 
 ### Pendências antes de liberar
 - Configurar `leadEndpoint` no `lp.js`.
-- Trocar `DOMINIO` no `index.html`, remover o `noindex`.
+- Trocar `DOMINIO` no `index.html` e remover o `noindex`.
 - Instalar GTM ou pixel.
 - Incluir CRECI, razão social e CNPJ no rodapé e validar com o jurídico a ausência dos registros de incorporação.
