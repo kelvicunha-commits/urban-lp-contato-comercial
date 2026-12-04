@@ -77,6 +77,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hero-sub{font-size:20px;line-height:1.35;max-width:470px;margin-bottom:28px}
 .hero-sub b{font-weight:600}
 .live{display:inline-flex;align-items:center;gap:8px}
+/* aviso de cookies (LGPD) */
+.ck{position:fixed;left:16px;bottom:16px;z-index:60;max-width:420px;display:grid;gap:14px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-float);opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .8s var(--ease-out)}
+.ck.on{opacity:1;transform:none}
+.ck p{font-size:12px;line-height:1.55;color:var(--stone-dk)}
+.ck p a{color:var(--ink)}
+.ck-b{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:860px){.ck{left:8px;right:8px;bottom:8px;max-width:none;padding:16px}.ck p{font-size:13px}.ck-b .btn{flex:1}}
 /* chat online x offline: o lp.js põe .chat-off no <html> quando o Jivo está offline ou não carregou */
 .t-off{display:none}
 .chat-off .t-on{display:none}

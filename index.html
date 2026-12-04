@@ -13,12 +13,25 @@
 <meta property="og:description" content="Lançamentos, obras em andamento e imóveis prontos para morar. Um consultor para te mostrar o que combina com você.">
 <meta property="og:image" content="https://DOMINIO/img/hits-aerea-1920.webp">
 <meta name="theme-color" content="#121010">
+<!-- Google Tag Manager com modo de consentimento (LGPD): nada é medido com cookies antes do "Aceitar" -->
+<script>
+window.dataLayer = window.dataLayer || []; function gtag(){ dataLayer.push(arguments); }
+(function(){
+  var GTM_ID = '';  // PENDENTE: ID do contêiner GTM da Urban, ex.: 'GTM-ABC1234'
+  var c = null; try { c = localStorage.getItem('lp_consent'); } catch (e) {}
+  var s = c === 'granted' ? 'granted' : 'denied';
+  gtag('consent', 'default', { analytics_storage: s, ad_storage: s, ad_user_data: s, ad_personalization: s, functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+  if (!/^GTM-[A-Z0-9]+$/.test(GTM_ID)) return;
+  dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+  var j = document.createElement('script'); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID; document.head.appendChild(j);
+})();
+</script>
 <link rel="icon" href="assets/logo-urban.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="video/corte-1-investir.jpg">
-<link rel="stylesheet" href="lp.css?v=20261204a">
+<link rel="stylesheet" href="lp.css?v=20261204b">
 </head>
 <body>
 
@@ -296,14 +309,18 @@
     <div class="row1">
       <img class="logo" src="assets/logo-urban-branco.png" alt="Urban" width="70" height="30">
       <p class="tag">A vida acontece onde <b>você escolhe viver.</b></p>
-      <nav aria-label="Links"><a href="#empreendimentos">Empreendimentos</a><a href="#atendimento">Atendimento</a><a class="pol" href="https://vivaurban.com.br/lgpd" target="_blank" rel="noopener">Política de Privacidade</a></nav>
+      <nav aria-label="Links"><a href="#empreendimentos">Empreendimentos</a><a href="#atendimento">Atendimento</a><a class="pol" href="https://vivaurban.com.br/lgpd" target="_blank" rel="noopener">Política de Privacidade</a><a href="#" id="ckPref">Cookies</a></nav>
     </div>
     <small>Imagens e perspectivas meramente ilustrativas, exceto quando indicado "foto real". Mobiliário, decoração e paisagismo sugeridos não fazem parte do contrato. Áreas e metragens aproximadas, conforme memorial descritivo. Previsões de entrega conforme tabelas vigentes. Valores e condições sujeitos a alteração e à disponibilidade de unidades.</small>
   </div>
 </footer>
 
 
-<script src="lp.js?v=20261204a" defer></script>
+<div class="ck" id="ck" role="dialog" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies para medir as visitas e melhorar esta página. Você escolhe. <a class="pol" href="https://vivaurban.com.br/lgpd" target="_blank" rel="noopener">Política de Privacidade</a></p>
+  <div class="ck-b"><button class="btn btn-ghost" type="button" data-ck="denied">Recusar</button><button class="btn btn-dark" type="button" data-ck="granted">Aceitar</button></div>
+</div>
+<script src="lp.js?v=20261204b" defer></script>
 <!-- JivoChat: formulário pré-chat, LGPD, convite e horário são configurados no painel do Jivo -->
 <script src="//code.jivosite.com/widget/NphtOIXYQb" async></script>
 <script>

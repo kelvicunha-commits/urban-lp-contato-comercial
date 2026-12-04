@@ -68,9 +68,16 @@ function origem() {
   catch (e) { return {} }
 }
 
+/* ---------- identificadores de cookies (só existem se a pessoa aceitou) ---------- */
+function cookie(n) { const m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : '' }
+function idsCookies() {
+  const ga = cookie('_ga').split('.').slice(-2).join('.');  // GA1.1.123.456 -> 123.456 (client_id do GA4)
+  return { ga_client_id: ga || '', fbp: cookie('_fbp'), fbc: cookie('_fbc') };
+}
+
 /* ---------- envio do lead ---------- */
 function enviarLead(dados) {
-  const payload = { ...dados, pagina_lp: LP.empreendimento, corte_video: Story.vistos.join(','), pagina: location.href.split('#')[0], enviadoEm: new Date().toISOString(), ...origem() };
+  const payload = { ...dados, ...idsCookies(), pagina_lp: LP.empreendimento, corte_video: Story.vistos.join(','), pagina: location.href.split('#')[0], enviadoEm: new Date().toISOString(), ...origem() };
   track('generate_lead', { origem_lead: dados.origem, interesse: dados.interesse || '', objetivo: dados.objetivo || '' });
   if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: dados.interesse || LP.empreendimento });
   if (!LP.leadEndpoint) { console.warn('LP.leadEndpoint vazio: o lead não foi para o CRM.', payload); return Promise.resolve() }
@@ -319,6 +326,24 @@ document.addEventListener('click', e => {
   $('#contato').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
   setTimeout(() => { const n = $('#leadForm [name=nome]'); if (n && !$('#leadForm').hidden) n.focus({ preventScroll: true }) }, RM ? 0 : 700);
 });
+
+/* =========================================================
+   AVISO DE COOKIES (LGPD) · atualiza o modo de consentimento do Google
+   ========================================================= */
+(() => {
+  const ck = $('#ck'); let v = null;
+  try { v = localStorage.getItem('lp_consent') } catch (e) {}
+  const mostrar = () => { ck.hidden = false; requestAnimationFrame(() => ck.classList.add('on')) };
+  if (!v) setTimeout(mostrar, 1500);
+  $$('[data-ck]', ck).forEach(b => b.addEventListener('click', () => {
+    const s = b.dataset.ck;
+    try { localStorage.setItem('lp_consent', s) } catch (e) {}
+    if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: s, ad_storage: s, ad_user_data: s, ad_personalization: s });
+    track('consent_update', { consentimento: s });
+    ck.classList.remove('on'); setTimeout(() => { ck.hidden = true }, 500);
+  }));
+  $('#ckPref').addEventListener('click', e => { e.preventDefault(); mostrar() });
+})();
 
 /* =========================================================
    FORMULÁRIO

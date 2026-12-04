@@ -29,3 +29,17 @@ Teste A/B por campanha: `?corte=investir`, `?corte=morar` ou `?corte=lancamento`
 ## Eventos (dataLayer)
 `video_story`, `video_complete`, `video_unmute`, `imersao_cenario`, `imersao_completa`, `empreendimento_view`, `filtro_fase`, `jivo_open`, `jivo_lead` (gatilho do Lead no GTM), `jivo_message`, `chat_status` (online, offline ou nao_carregou), `agendar_click`, `form_start`, `generate_lead`, `cta_click`.
 O lead leva `corte_video` (cortes vistos) e as UTMs.
+
+## Medição: Google Tag Manager e GA4 (contas da Urban)
+A página já tem o GTM, o modo de consentimento do Google e o aviso de cookies. Falta só o ID.
+
+1. **GA4** (analytics.google.com, com o Google da Urban): crie a propriedade e um fluxo de dados **Web** com o endereço da LP. Copie o **ID de medição** (`G-...`).
+2. **GTM** (tagmanager.google.com): crie um contêiner **Web**. Copie o **ID do contêiner** (`GTM-...`).
+3. No GTM, vá em **Administrador → Importar contêiner**, escolha `gtm/gtm-lp-urban.json`, workspace "Existente", opção **Mesclar**. Isso cria a Google tag, uma tag de eventos e as variáveis.
+4. Abra a variável **GA4 · ID de medição**, troque `G-XXXXXXXXXX` pelo ID do passo 1 e clique em **Enviar → Publicar**.
+5. No `index.html`, preencha `GTM_ID = 'GTM-...'` (no `<head>`) e publique uma nova versão.
+6. No GA4, em **Administrador → Eventos**, marque como **evento principal**: `generate_lead`, `jivo_lead` e `agendar_click`.
+7. No GA4, em **Administrador → Definições personalizadas**, crie dimensões do tipo **Evento** para: `corte`, `cenario`, `empreendimento`, `local`, `fase`, `origem_lead`, `interesse`, `objetivo` e `status`. Sem isso, esses parâmetros não aparecem nos relatórios.
+8. Teste com o **Visualizar** do GTM: aceite os cookies, assista a um corte, clique num empreendimento e confira os eventos chegando.
+
+**Cookies e LGPD:** antes do "Aceitar", o Google só recebe sinais anônimos e sem cookies (modo de consentimento). A escolha fica salva no navegador, e o link "Cookies" do rodapé reabre o aviso. Com o aceite, o lead do formulário também leva `ga_client_id`, `fbp` e `fbc`, que permitem ligar o lead à visita e à campanha.
